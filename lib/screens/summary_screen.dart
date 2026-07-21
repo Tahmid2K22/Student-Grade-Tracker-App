@@ -54,14 +54,14 @@ class SummaryScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [gradeColor, gradeColor.withOpacity(0.7)],
+                        colors: [gradeColor, gradeColor.withValues(alpha: 0.7)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: gradeColor.withOpacity(0.4),
+                          color: gradeColor.withValues(alpha: 0.4),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -72,7 +72,7 @@ class SummaryScreen extends StatelessWidget {
                         Text(
                           'Overall Grade',
                           style: theme.textTheme.titleMedium?.copyWith(
-                            color: colorScheme.onPrimary.withOpacity(0.85),
+                            color: colorScheme.onPrimary.withValues(alpha: 0.85),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -97,7 +97,7 @@ class SummaryScreen extends StatelessWidget {
                           Text(
                             'Average: ${avg.toStringAsFixed(1)} / 100',
                             style: theme.textTheme.titleMedium?.copyWith(
-                              color: colorScheme.onPrimary.withOpacity(0.9),
+                              color: colorScheme.onPrimary.withValues(alpha: 0.9),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -105,7 +105,7 @@ class SummaryScreen extends StatelessWidget {
                           Text(
                             'No subjects added yet',
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.onPrimary.withOpacity(0.7),
+                              color: colorScheme.onPrimary.withValues(alpha: 0.7),
                             ),
                           ),
                       ],
@@ -223,7 +223,7 @@ class SummaryScreen extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: _gradeColor(s.grade, colorScheme)
-                                    .withOpacity(0.15),
+                                    .withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -290,7 +290,7 @@ class _InfoCard extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: colorScheme.onSurface.withOpacity(0.6),
+              color: colorScheme.onSurface.withValues(alpha: 0.6),
             ),
             textAlign: TextAlign.center,
           ),
@@ -328,7 +328,7 @@ class _GradeBar extends StatelessWidget {
             height: 28,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

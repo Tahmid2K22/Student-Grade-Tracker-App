@@ -64,7 +64,7 @@ class SubjectListScreen extends StatelessWidget {
                       Container(
                         width: 1,
                         height: 36,
-                        color: colorScheme.onPrimaryContainer.withOpacity(0.2),
+                        color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2),
                       ),
                       _StatChip(
                         label: 'Passing',
@@ -76,7 +76,7 @@ class SubjectListScreen extends StatelessWidget {
                       Container(
                         width: 1,
                         height: 36,
-                        color: colorScheme.onPrimaryContainer.withOpacity(0.2),
+                        color: colorScheme.onPrimaryContainer.withValues(alpha: 0.2),
                       ),
                       _StatChip(
                         label: 'Failing',
@@ -95,13 +95,13 @@ class SubjectListScreen extends StatelessWidget {
                       Icon(
                         Icons.swipe_left_alt_rounded,
                         size: 14,
-                        color: colorScheme.onSurface.withOpacity(0.5),
+                        color: colorScheme.onSurface.withValues(alpha: 0.5),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         'Swipe left to delete',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurface.withOpacity(0.5),
+                          color: colorScheme.onSurface.withValues(alpha: 0.5),
                         ),
                       ),
                     ],
@@ -206,7 +206,7 @@ class _SubjectTile extends StatelessWidget {
           border: Border.all(color: colorScheme.outlineVariant),
           boxShadow: [
             BoxShadow(
-              color: colorScheme.shadow.withOpacity(0.05),
+              color: colorScheme.shadow.withValues(alpha: 0.05),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -221,7 +221,7 @@ class _SubjectTile extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: gradeColor.withOpacity(0.15),
+              color: gradeColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
@@ -261,7 +261,7 @@ class _SubjectTile extends StatelessWidget {
               Text(
                 '/ 100',
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurface.withOpacity(0.5),
+                  color: colorScheme.onSurface.withValues(alpha: 0.5),
                 ),
               ),
             ],
@@ -303,7 +303,7 @@ class _StatChip extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onPrimaryContainer.withOpacity(0.7),
+            color: colorScheme.onPrimaryContainer.withValues(alpha: 0.7),
           ),
         ),
       ],
@@ -350,7 +350,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             'Go to the Add Subject tab to get started',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withOpacity(0.6),
+              color: colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
         ],

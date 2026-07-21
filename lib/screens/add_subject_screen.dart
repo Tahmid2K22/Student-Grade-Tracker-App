@@ -5,7 +5,7 @@ import '../models/subject.dart';
 
 /// Screen 1 — Add Subject
 /// Contains a form that validates subject name and mark, then adds it
-/// to [SubjectProvider]. No setState is used anywhere.
+/// to [SubjectProvider]. No setState is used for app state.
 class AddSubjectScreen extends StatefulWidget {
   const AddSubjectScreen({super.key});
 
@@ -34,7 +34,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       final mark = int.parse(_markController.text.trim());
       final subject = Subject(name: name, mark: mark);
 
-      // Use Provider to add — no setState
+      // Use Provider to add — no setState for app state
       Provider.of<SubjectProvider>(context, listen: false)
           .addSubject(subject);
 
@@ -83,7 +83,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: colorScheme.primary.withOpacity(0.3),
+                      color: colorScheme.primary.withValues(alpha: 0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 6),
                     ),
@@ -110,7 +110,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                         Text(
                           'Enter subject details below',
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onPrimary.withOpacity(0.8),
+                            color: colorScheme.onPrimary.withValues(alpha: 0.8),
                           ),
                         ),
                       ],
@@ -136,7 +136,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                     ),
                     const SizedBox(height: 8),
                     TextFormField(
-                      id: 'subject-name-field',
                       controller: _nameController,
                       textCapitalization: TextCapitalization.words,
                       decoration: InputDecoration(
@@ -197,7 +196,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                     ),
                     const SizedBox(height: 8),
                     TextFormField(
-                      id: 'subject-mark-field',
                       controller: _markController,
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
@@ -257,7 +255,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                       width: double.infinity,
                       height: 54,
                       child: ElevatedButton.icon(
-                        id: 'add-subject-button',
                         onPressed: _submit,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: colorScheme.primary,
@@ -266,7 +263,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                           elevation: 4,
-                          shadowColor: colorScheme.primary.withOpacity(0.5),
+                          shadowColor: colorScheme.primary.withValues(alpha: 0.5),
                         ),
                         icon: const Icon(Icons.add_rounded),
                         label: Text(
@@ -313,17 +310,17 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                           const SizedBox(height: 12),
                           _GradeRow(
                             grade: 'A',
-                            range: '≥ 80',
+                            range: '>= 80',
                             color: colorScheme.primary,
                           ),
                           _GradeRow(
                             grade: 'B',
-                            range: '≥ 65',
+                            range: '>= 65',
                             color: colorScheme.secondary,
                           ),
                           _GradeRow(
                             grade: 'C',
-                            range: '≥ 50',
+                            range: '>= 50',
                             color: colorScheme.tertiary,
                           ),
                           _GradeRow(
@@ -368,7 +365,7 @@ class _GradeRow extends StatelessWidget {
             height: 28,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

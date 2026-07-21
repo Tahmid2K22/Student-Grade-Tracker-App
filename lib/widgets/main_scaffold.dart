@@ -80,7 +80,6 @@ class _MainScaffoldState extends State<MainScaffold> {
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: IconButton(
-                  id: 'theme-toggle-button',
                   onPressed: () {
                     // Use Provider — no setState
                     Provider.of<SubjectProvider>(
