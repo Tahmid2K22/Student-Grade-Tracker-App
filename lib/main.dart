@@ -5,8 +5,6 @@ import 'widgets/main_scaffold.dart';
 
 void main() {
   runApp(
-    // Wrap the entire app in a ChangeNotifierProvider so every widget can
-    // access SubjectProvider without prop-drilling.
     ChangeNotifierProvider(
       create: (_) => SubjectProvider(),
       child: const GradeTrackerApp(),
@@ -14,8 +12,6 @@ void main() {
   );
 }
 
-/// Root widget. Uses [Consumer] to listen to [SubjectProvider.themeMode]
-/// so that toggling the AppBar icon rebuilds [MaterialApp] with the new theme.
 class GradeTrackerApp extends StatelessWidget {
   const GradeTrackerApp({super.key});
 
@@ -35,15 +31,13 @@ class GradeTrackerApp extends StatelessWidget {
     );
   }
 
-  // ── Custom Light Theme ──────────────────────────────────────────────────
-
   ThemeData _buildLightTheme() {
-    const primaryColor = Color(0xFF4F6AF5);     // vibrant indigo-blue
-    const secondaryColor = Color(0xFF28B67E);   // emerald green
-    const tertiaryColor = Color(0xFFEF8C2A);    // warm amber
-    const errorColor = Color(0xFFE53935);       // crisp red
-    const surfaceColor = Color(0xFFF5F7FF);     // soft off-white
-    const onSurfaceColor = Color(0xFF1A1D2E);   // near-black
+    const primaryColor = Color(0xFF4F6AF5);
+    const secondaryColor = Color(0xFF28B67E);
+    const tertiaryColor = Color(0xFFEF8C2A);
+    const errorColor = Color(0xFFE53935);
+    const surfaceColor = Color(0xFFF5F7FF);
+    const onSurfaceColor = Color(0xFF1A1D2E);
 
     final colorScheme = ColorScheme(
       brightness: Brightness.light,
@@ -113,15 +107,13 @@ class GradeTrackerApp extends StatelessWidget {
     );
   }
 
-  // ── Custom Dark Theme ────────────────────────────────────────────────────
-
   ThemeData _buildDarkTheme() {
-    const primaryColor = Color(0xFF8BA4FF);     // soft indigo
-    const secondaryColor = Color(0xFF5FD9A4);   // mint green
-    const tertiaryColor = Color(0xFFFFB86C);    // golden amber
-    const errorColor = Color(0xFFFF6B6B);       // coral red
-    const surfaceColor = Color(0xFF0F1117);     // near-black
-    const onSurfaceColor = Color(0xFFE4E8FF);   // lavender white
+    const primaryColor = Color(0xFF8BA4FF);
+    const secondaryColor = Color(0xFF5FD9A4);
+    const tertiaryColor = Color(0xFFFFB86C);
+    const errorColor = Color(0xFFFF6B6B);
+    const surfaceColor = Color(0xFF0F1117);
+    const onSurfaceColor = Color(0xFFE4E8FF);
 
     final colorScheme = ColorScheme(
       brightness: Brightness.dark,

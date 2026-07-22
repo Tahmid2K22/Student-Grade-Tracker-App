@@ -5,8 +5,6 @@ import '../screens/add_subject_screen.dart';
 import '../screens/subject_list_screen.dart';
 import '../screens/summary_screen.dart';
 
-/// Main scaffold that hosts the [BottomNavigationBar] and theme toggle.
-/// Switching tabs and toggling theme are both handled via [SubjectProvider].
 class MainScaffold extends StatefulWidget {
   const MainScaffold({super.key});
 
@@ -14,9 +12,6 @@ class MainScaffold extends StatefulWidget {
   State<MainScaffold> createState() => _MainScaffoldState();
 }
 
-// Note: StatefulWidget here is only used to manage the _selectedIndex for the
-// BottomNavigationBar — this is purely UI/navigation state, not app data.
-// All subject and theme state is still exclusively in Provider.
 class _MainScaffoldState extends State<MainScaffold> {
   int _selectedIndex = 0;
 
@@ -33,8 +28,6 @@ class _MainScaffoldState extends State<MainScaffold> {
   ];
 
   void _onTabTapped(int index) {
-    // This is purely local navigation state — not app/business state.
-    // ignore: no_setstate_in_build — allowed for tab navigation.
     setState(() => _selectedIndex = index);
   }
 
@@ -74,14 +67,12 @@ class _MainScaffoldState extends State<MainScaffold> {
           ],
         ),
         actions: [
-          // Light/dark theme toggle
           Consumer<SubjectProvider>(
             builder: (context, provider, _) {
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: IconButton(
                   onPressed: () {
-                    // Use Provider — no setState
                     Provider.of<SubjectProvider>(
                       context,
                       listen: false,

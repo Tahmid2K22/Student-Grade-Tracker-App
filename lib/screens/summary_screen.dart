@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/subject_provider.dart';
 
-/// Screen 3 — Summary
-/// Displays total subjects, average mark, and overall grade.
-/// Updates live because it uses [Consumer] from Provider.
 class SummaryScreen extends StatelessWidget {
   const SummaryScreen({super.key});
 
@@ -36,7 +33,6 @@ class SummaryScreen extends StatelessWidget {
             final overall = provider.overallGrade;
             final gradeColor = _gradeColor(overall, colorScheme);
 
-            // Use .map() to build grade distribution counts
             final gradeMap = <String, int>{'A': 0, 'B': 0, 'C': 0, 'F': 0};
             subjects.map((s) => s.grade).forEach((g) {
               gradeMap[g] = (gradeMap[g] ?? 0) + 1;
@@ -48,7 +44,6 @@ class SummaryScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 8),
-                  // ── Overall grade hero card ───────────────────────────────
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(28),
@@ -112,8 +107,6 @@ class SummaryScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  // ── Stats row ─────────────────────────────────────────────
                   Row(
                     children: [
                       Expanded(
@@ -150,8 +143,6 @@ class SummaryScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 24),
-
-                  // ── Grade distribution ────────────────────────────────────
                   Text(
                     'Grade Distribution',
                     style: theme.textTheme.titleMedium?.copyWith(
@@ -175,8 +166,6 @@ class SummaryScreen extends StatelessWidget {
                     );
                   }),
                   const SizedBox(height: 24),
-
-                  // ── Subject breakdown ─────────────────────────────────────
                   if (subjects.isNotEmpty) ...[
                     Text(
                       'Subject Breakdown',

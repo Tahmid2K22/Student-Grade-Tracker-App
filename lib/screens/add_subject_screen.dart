@@ -3,9 +3,6 @@ import 'package:provider/provider.dart';
 import '../providers/subject_provider.dart';
 import '../models/subject.dart';
 
-/// Screen 1 — Add Subject
-/// Contains a form that validates subject name and mark, then adds it
-/// to [SubjectProvider]. No setState is used for app state.
 class AddSubjectScreen extends StatefulWidget {
   const AddSubjectScreen({super.key});
 
@@ -13,9 +10,6 @@ class AddSubjectScreen extends StatefulWidget {
   State<AddSubjectScreen> createState() => _AddSubjectScreenState();
 }
 
-// Note: StatefulWidget is required here only for the TextEditingControllers
-// and GlobalKey<FormState> — these are widget-local UI state, not app state.
-// The actual Subject data is managed exclusively through Provider.
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
@@ -34,7 +28,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       final mark = int.parse(_markController.text.trim());
       final subject = Subject(name: name, mark: mark);
 
-      // Use Provider to add — no setState for app state
       Provider.of<SubjectProvider>(context, listen: false)
           .addSubject(subject);
 
@@ -68,7 +61,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              // Header
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -119,14 +111,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 ),
               ),
               const SizedBox(height: 32),
-
-              // Form
               Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Subject Name Field
                     Text(
                       'Subject Name',
                       style: theme.textTheme.titleSmall?.copyWith(
@@ -185,8 +174,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                       },
                     ),
                     const SizedBox(height: 24),
-
-                    // Mark Field
                     Text(
                       'Mark (0 – 100)',
                       style: theme.textTheme.titleSmall?.copyWith(
@@ -249,8 +236,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                       },
                     ),
                     const SizedBox(height: 32),
-
-                    // Submit Button
                     SizedBox(
                       width: double.infinity,
                       height: 54,
@@ -276,8 +261,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-
-                    // Grade Scale Info Card
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(

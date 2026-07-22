@@ -3,9 +3,6 @@ import 'package:provider/provider.dart';
 import '../providers/subject_provider.dart';
 import '../models/subject.dart';
 
-/// Screen 2 — Subject List
-/// Shows all subjects in a [ListView.builder] with swipe-to-delete
-/// via [Dismissible]. All data comes from [SubjectProvider].
 class SubjectListScreen extends StatelessWidget {
   const SubjectListScreen({super.key});
 
@@ -40,7 +37,6 @@ class SubjectListScreen extends StatelessWidget {
 
             return Column(
               children: [
-                // Stats bar
                 Container(
                   margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                   padding: const EdgeInsets.symmetric(
@@ -118,7 +114,6 @@ class SubjectListScreen extends StatelessWidget {
                         subject: subject,
                         gradeColor: _gradeColor(subject.grade, colorScheme),
                         onDismissed: () {
-                          // Use Provider — no setState
                           Provider.of<SubjectProvider>(
                             context,
                             listen: false,
